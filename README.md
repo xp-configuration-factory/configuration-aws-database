@@ -12,9 +12,9 @@ The core components of a custom API in [Upbound Project](https://docs.upbound.io
 
 In this specific configuration, the API contains:
 
-- **an [AWS Database](/apis/definition.yaml) custom resource type.**
-- **Composition:** Configured in [/apis/composition.yaml](/apis/composition.yaml)
-- **Embedded Function:** The Composition logic is encapsulated within [embedded function](/functions/sqlinstance/main.k)
+- **an [AWS Database](/apis/sqlinstances/definition.yaml) custom resource type.**
+- **Composition:** Configured in [/apis/sqlinstances/composition.yaml](/apis/sqlinstances/composition.yaml)
+- **Embedded Function:** The Composition logic is encapsulated within [embedded function](/functions/sqlinstance/)
 
 ## Connecting to the database
 
@@ -46,8 +46,8 @@ The Secret above is the only mechanism.
 
 The configuration can be tested using:
 
-- `up composition render --xrd=apis/definition.yaml apis/composition.yaml examples/mariadb-xr.yaml` to render the MariaDB composition
-- `up composition render --xrd=apis/definition.yaml apis/composition.yaml examples/postgres-xr.yaml` to render the PostgreSQL composition
+- `up composition render --xrd=apis/sqlinstances/definition.yaml apis/sqlinstances/composition.yaml examples/sqlinstance/mariadb-xr.yaml` to render the MariaDB composition
+- `up composition render --xrd=apis/sqlinstances/definition.yaml apis/sqlinstances/composition.yaml examples/sqlinstance/postgres-xr.yaml` to render the PostgreSQL composition
 - `up test run tests/*` to run composition tests
 - `up test run tests/* --e2e` to run end-to-end tests
 
